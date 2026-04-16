@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>IELTS Reading: London Underground Railway | Academic Practice</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f2f5f9;
+            height: 100vh;
+            overflow: hidden;
+            font-size: 14px;
+            color: #1e2a3e;
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e9edf2;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b9c4cf;
+            border-radius: 10px;
+        }
+
+        .dashboard {
+            display: flex;
+            height: 100%;
+            width: 100%;
+        }
+
+        .reading-panel {
+            width: 55%;
+            background: #ffffff;
+            overflow-y: auto;
+            padding: 28px 32px;
+            box-shadow: 4px 0 20px rgba(0, 0, 0, 0.02);
+            border-right: 1px solid #e6edf4;
+        }
+
+        .quiz-panel {
+            width: 45%;
+            background: #f8fafd;
+            overflow-y: auto;
+            padding: 24px 28px;
+        }
+
+        .reading-panel h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #0b2b3b;
+            margin-bottom: 0.25rem;
+            letter-spacing: -0.3px;
+        }
+
+        .reading-panel .passage-meta {
+            font-size: 0.75rem;
+            color: #5b7a9a;
+            border-bottom: 1px solid #e9edf2;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .reading-panel p {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: #1e2f3c;
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        .brand-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            background: white;
+            padding: 8px 16px;
+            border-radius: 60px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            width: fit-content;
+        }
+        .brand-header i {
+            font-size: 1.3rem;
+            color: #2c7da0;
+        }
+        .brand-header a {
+            font-weight: 700;
+            color: #1f5068;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: 0.2s;
+        }
+        .brand-header a:hover {
+            text-decoration: underline;
+            color: #0f3b4f;
+        }
+
+        .quiz-card {
+            background: white;
+            border-radius: 20px;
+            margin-bottom: 24px;
+            padding: 20px 24px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02), 0 2px 4px rgba(0, 0, 0, 0.02);
+            border: 1px solid #eef2f8;
+        }
+
+        .section-title {
+            font-size: 1rem;
+            font-weight: 700;
+            color: #0b3b4f;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #2c9c6e;
+            display: inline-block;
+        }
+
+        .instruction {
+            background: #f0f6fa;
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 0.75rem;
+            color: #2c4e6e;
+            margin-bottom: 20px;
+            line-height: 1.45;
+            border-left: 3px solid #2c9c6e;
+        }
+
+        .summary-input {
+            display: inline-block;
+            width: 130px;
+            margin: 0 4px;
+            vertical-align: middle;
+        }
+        .summary-input input {
+            width: 100%;
+            padding: 6px 8px;
+            font-size: 0.75rem;
+            border-radius: 40px;
+            border: 1.5px solid #dce5ec;
+            background: white;
+            text-align: center;
+            font-family: 'Inter', monospace;
+            transition: 0.2s;
+        }
+        .summary-input input:focus {
+            border-color: #2c9c6e;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(44,156,110,0.2);
+        }
+        .summary-input input:disabled {
+            background: #f4f7fb;
+            color: #6c86a3;
+        }
+
+        .truefalse-group {
+            margin-bottom: 24px;
+            background: #ffffff;
+            padding: 16px 18px;
+            border-radius: 20px;
+            border: 1px solid #eef2f8;
+            transition: 0.2s;
+        }
+        .truefalse-group:hover {
+            border-color: #d0dee9;
+        }
+        .tf-question {
+            font-weight: 500;
+            margin-bottom: 12px;
+            font-size: 0.8rem;
+            color: #1e2f3c;
+            line-height: 1.45;
+        }
+        .tf-options {
+            display: flex;
+            gap: 24px;
+            margin-left: 8px;
+        }
+        .tf-options label {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 0.75rem;
+            cursor: pointer;
+            font-weight: 500;
+            color: #2c3e50;
+        }
+        .tf-options input {
+            margin: 0;
+            transform: scale(0.9);
+            accent-color: #2c9c6e;
+        }
+
+        .btn-submit {
+            background: #2c7da0;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            cursor: pointer;
+            width: 100%;
+            transition: 0.2s;
+            margin-top: 16px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+        .btn-submit:hover {
+            background: #1f5e7e;
+            transform: translateY(-1px);
+        }
+        .btn-submit:disabled {
+            background: #b9cfdf;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .score-area {
+            background: #ffffff;
+            border-radius: 60px;
+            padding: 8px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+            border: 1px solid #e2edf5;
+        }
+        .score-badge {
+            background: #2c9c6e;
+            color: white;
+            padding: 4px 14px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        .reset-quiz {
+            background: #f0f4f9;
+            border: 1px solid #d0dee9;
+            color: #2c5a6e;
+            border-radius: 60px;
+            padding: 5px 16px;
+            cursor: pointer;
+            font-size: 0.75rem;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .reset-quiz:hover {
+            background: #e6edf4;
+        }
+
+        .explanation-box {
+            background: #fef8e7;
+            border-radius: 16px;
+            padding: 12px 16px;
+            font-size: 0.7rem;
+            margin-top: 12px;
+            border-left: 4px solid #f4b942;
+            display: none;
+            line-height: 1.45;
+            color: #3a5a78;
+        }
+        .explanation-box.show {
+            display: block;
+        }
+        .word-detail {
+            background: #fff2df;
+            border-radius: 14px;
+            padding: 5px 10px;
+            margin-top: 8px;
+            font-size: 0.65rem;
+        }
+
+        @media (max-width: 900px) {
+            .dashboard {
+                flex-direction: column;
+            }
+            .reading-panel, .quiz-panel {
+                width: 100%;
+                height: 50%;
+                padding: 20px;
+            }
+            body {
+                overflow: auto;
+                height: auto;
+            }
+            .dashboard {
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="dashboard">
+    <div class="reading-panel">
+        <div class="brand-header">
+            <i class="fas fa-train"></i>
+            <a href="https://www.facebook.com/nvtielts/" target="_blank">Nguyễn Văn Thắng - Academic Hub</a>
+        </div>
+        <h1>The development of the London underground railway</h1>
+        <div class="passage-meta">
+            <span><i class="far fa-clock"></i> ⏱️ 20 minutes</span>
+            <span><i class="fas fa-question-circle"></i> Questions 1-13</span>
+        </div>
+
+        <!-- PURE READING PASSAGE (NO HIGHLIGHTS, NO VOCAB TABLE) -->
+        <p>In the first half of the 1800s, London's population grew at an astonishing rate, and the central area became increasingly congested. In addition, the expansion of the overground railway network resulted in more and more passengers arriving in the capital. However, in 1846, a Royal Commission decided that the railways should not be allowed to enter the City, the capital's historic and business centre. The result was that the overground railway stations formed a ring around the City. The area within consisted of poorly built, overcrowded slums and the streets were full of horse-drawn traffic. Crossing the City became a nightmare. It could take an hour and a half to travel 8 km by horse-drawn carriage or bus. Numerous schemes were proposed to resolve these problems, but few succeeded.</p>
+
+        <p>Amongst the most vocal advocates for a solution to London's traffic problems was Charles Pearson, who worked as a solicitor for the City of London. He saw both social and economic advantages in building an underground railway that would link the overground railway stations together and clear London slums at the same time. His idea was to relocate the poor workers who lived in the inner-city slums to newly constructed suburbs, and to provide cheap rail travel for them to get to work. Pearson's ideas gained support amongst some businessmen and in 1851 he submitted a plan to Parliament. It was rejected, but coincided with a proposal from another group for an underground connecting line, which Parliament passed.</p>
+
+        <p>The two groups merged and established the Metropolitan Railway Company in August 1854. The company's plan was to construct an underground railway line from the Great Western Railway's (GWR) station at Paddington to the edge of the City at Farringdon Street – a distance of almost 5 km. The organisation had difficulty in raising the funding for such a radical and expensive scheme, not least because of the critical articles printed by the press. Objectors argued that the tunnels would collapse under the weight of traffic overhead, buildings would be shaken and passengers would be poisoned by the emissions from the train engines. However, Pearson and his partners persisted.</p>
+
+        <p>The GWR, aware that the new line would finally enable them to run trains into the heart of the City, invested almost £250,000 in the scheme. Eventually, over a five-year period, £1m was raised. The chosen route ran beneath existing main roads to minimise the expense of demolishing buildings. Originally scheduled to be completed in 21 months, the construction of the underground line took three years. It was built just below street level using a technique known as "cut and cover". A trench about ten metres wide and six metres deep was dug, and the sides temporarily held up with timber beams. Brick walls were then constructed, and finally a brick arch was added to create a tunnel. A two-metre-deep layer of soil was laid on top of the tunnel and the road above rebuilt.</p>
+
+        <p>The Metropolitan line, which opened on 10 January 1863, was the world's first underground railway. On its first day, almost 40,000 passengers were carried between Paddington and Farringdon, the journey taking about 18 minutes. By the end of the Metropolitan's first year of operation, 9.5 million journeys had been made.</p>
+
+        <p>Even as the Metropolitan began operation, the first extensions to the line were being authorised; these were built over the next five years, reaching Moorgate in the east of London and Hammersmith in the west. The original plan was to pull the trains with steam locomotives, using firebricks in the boilers to provide steam, but these engines were never introduced. Instead, the line used specially designed locomotives that were fitted with water tanks in which steam could be condensed. However, smoke and fumes remained a problem, even though ventilation shafts were added to the tunnels.</p>
+
+        <p>Despite the extension of the underground railway, by the 1880s, congestion on London's streets had become worse. The problem was partly that the existing underground lines formed a circuit around the centre of London and extended to the suburbs, but did not cross the capital's centre. The 'cut and cover' method of construction was not an option in this part of the capital. The only alternative was to tunnel deep underground.</p>
+
+        <p>Although the technology to create these tunnels existed, steam locomotives could not be used in such a confined space. It wasn't until the development of a reliable electric motor, and a means of transferring power from the generator to a moving train, that the world's first deep-level electric railway, the City & South London, became possible. The line opened in 1890, and ran from the City to Stockwell, south of the River Thames. The trains were made up of three carriages and driven by electric engines. The carriages were narrow and had tiny windows just below the roof because it was thought that passengers would not want to look out at the tunnel walls. The line was not without its problems, mainly caused by an unreliable power supply. Although the City & South London Railway was a great technical achievement, it did not make a profit. Then, in 1900, the Central London Railway, known as the 'Tuppenny Tube', began operation using new electric locomotives. It was very popular and soon afterwards new railways and extensions were added to the growing tube network. By 1907, the heart of today's Underground system was in place.</p>
+    </div>
+
+    <div class="quiz-panel">
+        <div class="score-area">
+            <span><i class="fas fa-chart-line"></i> IELTS READING SCORE</span>
+            <span class="score-badge" id="scoreDisplay">0 / 13</span>
+            <button class="reset-quiz" id="resetQuizBtn"><i class="fas fa-undo-alt"></i> Reset</button>
+        </div>
+        <div id="quiz-container"></div>
+    </div>
+</div>
+
+<script>
+    // ----- CORRECT ANSWERS (based on passage) -----
+    // Questions 1-6: ONE WORD ONLY
+    // Q7-13: TRUE / FALSE / NOT GIVEN
+    const correctAnswers = {
+        q1: "population",
+        q2: "suburbs",
+        q3: "businessmen",
+        q4: "funding",
+        q5: "press",
+        q6: "soil",
+        q7: "FALSE",
+        q8: "NOT GIVEN",
+        q9: "TRUE",
+        q10: "TRUE",
+        q11: "FALSE",
+        q12: "FALSE",
+        q13: "NOT GIVEN"
+    };
+
+    // Helper to check notes (case-insensitive, trim)
+    function isNoteCorrect(qId, userVal) {
+        if (!userVal && userVal !== 0) return false;
+        const expected = correctAnswers[qId];
+        return userVal.toString().trim().toLowerCase() === expected.toLowerCase();
+    }
+
+    // Helper for TFNG: exact match
+    function isTFCorrect(qId, userVal) {
+        return userVal === correctAnswers[qId];
+    }
+
+    // Explanations for each question (reference to passage)
+    function getExplanation(qNumber, qId, userAnswer) {
+        const explanations = {
+            1: "Paragraph 1: 'London's population grew at an astonishing rate' → answer 'population'.",
+            2: "Paragraph 2: 'relocate the poor workers ... to newly constructed suburbs' → housing in 'suburbs'.",
+            3: "Paragraph 2: 'Pearson's ideas gained support amongst some businessmen' → 'businessmen'.",
+            4: "Paragraph 3: 'difficulty in raising the funding' → 'funding'.",
+            5: "Paragraph 3: 'critical articles printed by the press' → 'press'.",
+            6: "Paragraph 4: 'A two-metre-deep layer of soil was laid on top of the tunnel' → 'soil'.",
+            7: "Paragraph 5: 'Metropolitan line ... was the world's first underground railway' → No other country built one before → statement false.",
+            8: "No prediction of passenger numbers is mentioned; only actual figure given. → NOT GIVEN.",
+            9: "Paragraph 6: 'smoke and fumes remained a problem, even though ventilation shafts were added' → shafts failed to eliminate pollution → TRUE.",
+            10: "Paragraph 7: 'cut and cover method ... not an option in this part of the capital. Only alternative was to tunnel deep underground' → different approach required → TRUE.",
+            11: "Paragraph 8: 'tiny windows just below the roof' not at eye level → FALSE.",
+            12: "Paragraph 8: 'did not make a profit' → NOT a financial success → FALSE.",
+            13: "No mention of punctuality for Tuppenny Tube trains → NOT GIVEN."
+        };
+        return explanations[qNumber] || "Refer to the reading passage.";
+    }
+
+    let userAnswers = {
+        q1:"", q2:"", q3:"", q4:"", q5:"", q6:"",
+        q7:"", q8:"", q9:"", q10:"", q11:"", q12:"", q13:""
+    };
+    let submitted = false;
+
+    function renderQuiz() {
+        const container = document.getElementById('quiz-container');
+        if (!container) return;
+
+        // ---- NOTES COMPLETION (Q1-Q6) ----
+        let notesHtml = `<div class="quiz-card">
+            <div class="section-title">📝 Questions 1–6</div>
+            <div class="instruction">
+                <i class="fas fa-info-circle"></i> Complete the notes below.<br>
+                Choose <strong>ONE WORD ONLY</strong> from the passage for each answer.
+            </div>
+            <div style="font-size:0.75rem; line-height:1.7;">
+                <p><strong>The London underground railway</strong></p>
+                <p><strong>The problem</strong><br>
+                • The <span class="summary-input"><input type="text" id="note-1" placeholder="1" ${submitted ? 'disabled' : ''} value="${userAnswers.q1}"></span> of London increased rapidly between 1800 and 1850<br>
+                • The streets were full of horse-drawn vehicles</p>
+                
+                <p><strong>The proposed solution</strong><br>
+                • Charles Pearson, a solicitor, suggested building an underground railway<br>
+                • Building the railway would make it possible to move people to better housing in the <span class="summary-input"><input type="text" id="note-2" placeholder="2" ${submitted ? 'disabled' : ''} value="${userAnswers.q2}"></span><br>
+                • A number of <span class="summary-input"><input type="text" id="note-3" placeholder="3" ${submitted ? 'disabled' : ''} value="${userAnswers.q3}"></span> agreed with Pearson's idea<br>
+                • The company initially had problems getting the <span class="summary-input"><input type="text" id="note-4" placeholder="4" ${submitted ? 'disabled' : ''} value="${userAnswers.q4}"></span> needed for the project<br>
+                • Negative articles about the project appeared in the <span class="summary-input"><input type="text" id="note-5" placeholder="5" ${submitted ? 'disabled' : ''} value="${userAnswers.q5}"></span></p>
+                
+                <p><strong>The construction</strong><br>
+                • The chosen route did not require many buildings to be pulled down<br>
+                • The 'cut and cover' method was used to construct the tunnels<br>
+                • With the completion of the brick arch, the tunnel was covered with <span class="summary-input"><input type="text" id="note-6" placeholder="6" ${submitted ? 'disabled' : ''} value="${userAnswers.q6}"></span></p>
+            </div>
+            <div id="exp-notes" class="explanation-box"></div>
+        </div>`;
+
+        // ---- TRUE / FALSE / NOT GIVEN (Q7-13) ----
+        let tfHtml = `<div class="quiz-card">
+            <div class="section-title">🔍 Questions 7–13</div>
+            <div class="instruction">
+                <i class="fas fa-info-circle"></i> Do the following statements agree with the information given?<br><br>
+                <strong>TRUE</strong> if the statement agrees with the information<br>
+                <strong>FALSE</strong> if the statement contradicts the information<br>
+                <strong>NOT GIVEN</strong> if there is no information on this
+            </div>`;
+        
+        const tfStatements = {
+            7: "Other countries had built underground railways before the Metropolitan line opened.",
+            8: "More people than predicted travelled on the Metropolitan line on the first day.",
+            9: "The use of ventilation shafts failed to prevent pollution in the tunnels.",
+            10: "A different approach from the 'cut and cover' technique was required in London's central area.",
+            11: "The windows on City & South London trains were at eye level.",
+            12: "The City & South London Railway was a financial success.",
+            13: "Trains on the 'Tuppenny Tube' nearly always ran on time."
+        };
+        
+        for (let i = 7; i <= 13; i++) {
+            const selected = userAnswers[`q${i}`] || "";
+            tfHtml += `<div class="truefalse-group" id="group-${i}">
+                <div class="tf-question"><strong>${i}.</strong> ${tfStatements[i]}</div>
+                <div class="tf-options">
+                    <label><input type="radio" name="tf${i}" value="TRUE" ${selected === "TRUE" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>TRUE</strong></label>
+                    <label><input type="radio" name="tf${i}" value="FALSE" ${selected === "FALSE" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>FALSE</strong></label>
+                    <label><input type="radio" name="tf${i}" value="NOT GIVEN" ${selected === "NOT GIVEN" ? 'checked' : ''} ${submitted ? 'disabled' : ''}> <strong>NOT GIVEN</strong></label>
+                </div>
+                <div id="exp-${i}" class="explanation-box"></div>
+            </div>`;
+        }
+        tfHtml += `</div>`;
+        
+        container.innerHTML = notesHtml + tfHtml + `<button id="submitQuizBtn" class="btn-submit" ${submitted ? 'disabled' : ''}>✅ Check Answers & Show Explanations</button>`;
+        
+        if (!submitted) {
+            // Bind note inputs (Q1-Q6)
+            for (let i = 1; i <= 6; i++) {
+                const inp = document.getElementById(`note-${i}`);
+                if (inp) {
+                    inp.addEventListener('input', (e) => {
+                        userAnswers[`q${i}`] = e.target.value.trim();
+                    });
+                }
+            }
+            // Bind TF radio groups (Q7-Q13)
+            for (let i = 7; i <= 13; i++) {
+                const radios = document.querySelectorAll(`input[name="tf${i}"]`);
+                radios.forEach(r => {
+                    r.addEventListener('change', (e) => {
+                        if (e.target.checked) userAnswers[`q${i}`] = e.target.value;
+                    });
+                });
+            }
+            const submitBtn = document.getElementById('submitQuizBtn');
+            if (submitBtn) submitBtn.addEventListener('click', evaluateQuiz);
+        } else {
+            evaluateQuiz(); // re-show explanations & score after reset? Actually we call after reset, but evaluate will display.
+        }
+    }
+    
+    function evaluateQuiz() {
+        submitted = true;
+        let score = 0;
+        // Calculate score
+        for (let i = 1; i <= 6; i++) {
+            if (isNoteCorrect(`q${i}`, userAnswers[`q${i}`])) score++;
+        }
+        for (let i = 7; i <= 13; i++) {
+            if (isTFCorrect(`q${i}`, userAnswers[`q${i}`])) score++;
+        }
+        
+        // Show explanations for TF questions (7-13)
+        for (let i = 7; i <= 13; i++) {
+            const expDiv = document.getElementById(`exp-${i}`);
+            if (expDiv) {
+                const userVal = userAnswers[`q${i}`] || "(not selected)";
+                const correctVal = correctAnswers[`q${i}`];
+                const isCor = (userAnswers[`q${i}`] === correctVal);
+                expDiv.innerHTML = `<strong>${isCor ? '✅ Correct' : '❌ Incorrect'}</strong><br>Your answer: ${userVal} | Correct: ${correctVal}<br><br><strong>📖 Explanation:</strong> ${getExplanation(i, `q${i}`, userVal)}`;
+                expDiv.classList.add('show');
+            }
+        }
+        
+        // Show detailed explanation for notes (Q1-6)
+        let notesExplHtml = `<strong>📝 Notes (Questions 1–6) results:</strong><br>`;
+        for (let i = 1; i <= 6; i++) {
+            const qid = `q${i}`;
+            const userVal = userAnswers[qid] || "(blank)";
+            const expected = correctAnswers[qid];
+            const ok = isNoteCorrect(qid, userAnswers[qid]);
+            notesExplHtml += `<div>${i}. Your answer: "${userVal}" → ${ok ? '✓ Correct' : '✗ Incorrect'} (Expected: "${expected}")</div>`;
+            notesExplHtml += `<div class="word-detail">💡 ${getExplanation(i, qid, userVal)}</div>`;
+        }
+        const notesExpDiv = document.getElementById('exp-notes');
+        if (notesExpDiv) {
+            notesExpDiv.innerHTML = notesExplHtml;
+            notesExpDiv.classList.add('show');
+        }
+        
+        document.getElementById('scoreDisplay').innerText = `${score} / 13`;
+        
+        // Disable all interactive inputs except reset button
+        document.querySelectorAll('input, button').forEach(el => {
+            if (el.id !== 'resetQuizBtn') el.disabled = true;
+        });
+        const submitBtn = document.getElementById('submitQuizBtn');
+        if (submitBtn) submitBtn.disabled = true;
+    }
+    
+    function resetAll() {
+        submitted = false;
+        userAnswers = {
+            q1:"", q2:"", q3:"", q4:"", q5:"", q6:"",
+            q7:"", q8:"", q9:"", q10:"", q11:"", q12:"", q13:""
+        };
+        renderQuiz();
+        document.getElementById('scoreDisplay').innerText = "0 / 13";
+    }
+    
+    document.getElementById('resetQuizBtn').addEventListener('click', resetAll);
+    renderQuiz();
+</script>
+</body>
+</html>
